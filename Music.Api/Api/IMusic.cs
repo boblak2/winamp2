@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Music.Api;
+
+public interface IMusic
+{
+    void Play(string? path);
+    void Pause();
+    void Stop();
+
+    public event EventHandler<string>? Progress_Received;
+}

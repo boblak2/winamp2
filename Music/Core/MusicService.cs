@@ -1,0 +1,61 @@
+﻿using Music.Api;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Text;
+using System.Windows.Media;
+using System.Windows.Threading;
+
+namespace Music.Core;
+
+public class MusicService : IMusic
+{
+
+    private MediaPlayer _player;
+    private bool _isPaused;
+
+    public event EventHandler<string>? Progress_Received;
+
+    public MusicService()
+    {
+        _player = new MediaPlayer();
+    }
+
+    public void Play(string? path)
+    {
+        if (path is null) return;
+        _player.Open(new Uri(path));
+        _player.Play();
+
+        _isPaused = false;
+
+        DispatcherTimer timer = new DispatcherTimer();
+        timer.Interval = TimeSpan.FromSeconds(1);
+        timer.Tick += TimerOnTick;
+        timer.Start();
+    }
+
+    public void Pause()
+    {
+        if (!_isPaused)
+            _player.Pause();
+        else
+           _player.Play();
+        
+        _isPaused = !_isPaused;
+    }
+
+    public void Stop()
+    {
+        _player.Stop();
+    }
+
+    private void TimerOnTick(object? sender, EventArgs e)
+    {
+        string d = String.Format("{0} / {1}",
+            _player.Position.ToString(@"mm\:ss"),
+            _player.NaturalDuration.TimeSpan.ToString(@"mm\:ss"));
+
+        Progress_Received?.Invoke(this, d);
+    }
+}
