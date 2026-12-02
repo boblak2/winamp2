@@ -19,6 +19,12 @@ public class MusicService : IMusic
     public MusicService()
     {
         _player = new MediaPlayer();
+        _player.MediaEnded += Player_MediaEnded;
+    }
+
+    private void Player_MediaEnded(object? sender, EventArgs e)
+    {
+        Console.WriteLine("");
     }
 
     public void Play(string? path)

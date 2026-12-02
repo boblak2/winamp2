@@ -1,5 +1,6 @@
 ﻿using Microsoft.Win32;
 using Music.Api;
+using Storage;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -16,24 +17,29 @@ namespace WinAmp2.ViewModels;
 public class MainWindowViewModel : BaseViewModel
 {
     private IMusic _music;
+    private StorageService _storageService;
 
-    public MainWindowViewModel(IMusic music)
+    public MainWindowViewModel(IMusic music, StorageService str)
     {
         Status = "working on it";
 
         _music = music;
+        _storageService = str;
+
+        _storageService.Database.EnsureCreated();
 
         MyItems = new ObservableCollection<MediaItem>()
         {
-            new MediaItem(){Name = "Lol", Path = "/neki/neki"},
-            new MediaItem(){Name = "Lol", Path = "/neki/neki"},
-            new MediaItem(){Name = "Lol", Path = "/neki/neki"},
-            new MediaItem(){Name = "Lol", Path = "/neki/neki"},
+            //new MediaItem(){Name = "Lol", Path = "/neki/neki"},
+            //new MediaItem(){Name = "Lol", Path = "/neki/neki"},
+            //new MediaItem(){Name = "Lol", Path = "/neki/neki"},
+            //new MediaItem(){Name = "Lol", Path = "/neki/neki"},
         };
+        _storageService.MediaItems.ToList().ForEach(m => MyItems.Add(m));
 
         PlayCommand = new MyCommand(o =>
         {
-            MessageBox.Show("Playing");
+            //MessageBox.Show("Playing");
             _music.Play(SelectedItem?.Path);
 
         });
@@ -64,11 +70,23 @@ public class MainWindowViewModel : BaseViewModel
                     Debug.WriteLine(el);
                     string[] paths = el.Split('\\');
                     MediaItem item = new MediaItem();
+                    //item.Id = 1;
                     item.Name = paths.LastOrDefault();
                     item.Path = el;
                     MyItems.Add(item);
+
+                    _storageService.MediaItems.Add(item);
+                    _storageService.SaveChanges();
                 }
             }
+        });
+
+        ClearCommand = new MyCommand(o => 
+        {
+            MyItems.Clear();
+            _storageService.MediaItems.ToList().ForEach(it => _storageService.Remove(it));
+            _storageService.SaveChanges();
+            _music.Stop();
         });
     }
 
@@ -98,5 +116,6 @@ public class MainWindowViewModel : BaseViewModel
     public ICommand PauseCommand { get; }
     public ICommand StopCommand { get; }
     public ICommand LoadCommand { get; }
+    public ICommand ClearCommand { get; }
 
 }

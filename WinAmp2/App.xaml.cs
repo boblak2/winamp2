@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Hosting;
 using Music.Api;
 using Music.Core;
+using Storage;
 using System.Configuration;
 using System.Data;
 using System.Windows;
@@ -27,6 +28,8 @@ public partial class App : Application
         builder.Services.AddTransient<MainWindowViewModel>();
 
         builder.Services.AddSingleton<IMusic, MusicService>();
+
+        builder.Services.AddSingleton<StorageService>();
 
         IHost host = builder.Build();
 

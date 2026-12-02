@@ -14,6 +14,7 @@
 
         <StackPanel Grid.Row="0" Orientation="Horizontal">
             <Button Content="Load" Command="{Binding LoadCommand}"/>
+            <Button Content="Clear" Command="{Binding ClearCommand}"/>
             <Button Content="Play" Command="{Binding PlayCommand}"/>
             <Button Content="Pause" Command="{Binding PauseCommand}"/>
             <Button Content="Stop" Command="{Binding StopCommand}"/>

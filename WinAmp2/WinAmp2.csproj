@@ -19,6 +19,7 @@
   <ItemGroup>
     <ProjectReference Include="..\Music.Api\Music.Api.csproj" />
     <ProjectReference Include="..\Music\Music.Core.csproj" />
+    <ProjectReference Include="..\Storage\Storage.csproj" />
   </ItemGroup>
 
 </Project>
