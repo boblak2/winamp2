@@ -11,6 +11,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
 using WinAmp2.Commands;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace WinAmp2.ViewModels;
 
@@ -52,6 +53,30 @@ public class MainWindowViewModel : BaseViewModel
             _music.Stop();
         });
 
+        ForwardCommand = new MyCommand(o =>
+        {
+            if (SelectedItem is null) return;
+            int index = MyItems.ToList().IndexOf(SelectedItem);
+            if(index < MyItems.Count - 1)
+            {
+                index++;
+                SelectedItem = MyItems[index];
+                _music.Play(SelectedItem.Path);
+            }
+        });
+
+        BackCommand = new MyCommand(o => 
+        {
+            if (SelectedItem is null) return;
+            int index = MyItems.ToList().IndexOf(SelectedItem);
+            if (index > 0)
+            {
+                index--;
+                SelectedItem = MyItems[index];
+                _music.Play(SelectedItem.Path);
+            }
+        });
+
         _music.Progress_Received += Music_Progress_Received;
         
 
@@ -70,7 +95,6 @@ public class MainWindowViewModel : BaseViewModel
                     Debug.WriteLine(el);
                     string[] paths = el.Split('\\');
                     MediaItem item = new MediaItem();
-                    //item.Id = 1;
                     item.Name = paths.LastOrDefault();
                     item.Path = el;
                     MyItems.Add(item);
@@ -115,6 +139,8 @@ public class MainWindowViewModel : BaseViewModel
     public ICommand PlayCommand { get; }
     public ICommand PauseCommand { get; }
     public ICommand StopCommand { get; }
+    public ICommand ForwardCommand { get; }
+    public ICommand BackCommand { get; }
     public ICommand LoadCommand { get; }
     public ICommand ClearCommand { get; }
 

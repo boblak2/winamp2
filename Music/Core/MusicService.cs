@@ -13,6 +13,7 @@ public class MusicService : IMusic
 
     private MediaPlayer _player;
     private bool _isPaused;
+    private DispatcherTimer? _timer;
 
     public event EventHandler<string>? Progress_Received;
 
@@ -35,10 +36,11 @@ public class MusicService : IMusic
 
         _isPaused = false;
 
-        DispatcherTimer timer = new DispatcherTimer();
-        timer.Interval = TimeSpan.FromSeconds(1);
-        timer.Tick += TimerOnTick;
-        timer.Start();
+        StopTimer();
+        _timer = new DispatcherTimer();
+        _timer.Interval = TimeSpan.FromSeconds(1);
+        _timer.Tick += TimerOnTick;
+        _timer.Start();
     }
 
     public void Pause()
@@ -54,6 +56,7 @@ public class MusicService : IMusic
     public void Stop()
     {
         _player.Stop();
+        StopTimer();
     }
 
     private void TimerOnTick(object? sender, EventArgs e)
@@ -64,4 +67,16 @@ public class MusicService : IMusic
 
         Progress_Received?.Invoke(this, d);
     }
+
+    private void StopTimer()
+    {
+        if(_timer is not null)
+        {
+            _timer.Stop();
+            _timer.Tick -= TimerOnTick;
+            _timer = null;
+        }
+        
+    }
+
 }

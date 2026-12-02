@@ -18,8 +18,8 @@
             <Button Content="Play" Command="{Binding PlayCommand}"/>
             <Button Content="Pause" Command="{Binding PauseCommand}"/>
             <Button Content="Stop" Command="{Binding StopCommand}"/>
-            <Button Content="Fw"/>
-            <Button Content="Bc"/>
+            <Button Content="Bc" Command="{Binding BackCommand}"/>
+            <Button Content="Fw" Command="{Binding ForwardCommand}"/>
             <Label Grid.Row="1" Content="{Binding Status}"/>
         </StackPanel>
 
