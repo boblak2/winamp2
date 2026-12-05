@@ -29,56 +29,33 @@ public class MainWindowViewModel : BaseViewModel
 
         _storageService.Database.EnsureCreated();
 
-        MyItems = new ObservableCollection<MediaItem>()
-        {
-            //new MediaItem(){Name = "Lol", Path = "/neki/neki"},
-            //new MediaItem(){Name = "Lol", Path = "/neki/neki"},
-            //new MediaItem(){Name = "Lol", Path = "/neki/neki"},
-            //new MediaItem(){Name = "Lol", Path = "/neki/neki"},
-        };
+        MyItems = new ObservableCollection<MediaItem>();
+
         _storageService.MediaItems.ToList().ForEach(m => MyItems.Add(m));
 
         PlayCommand = new MyCommand(o =>
         {
-            //MessageBox.Show("Playing");
-            _music.Play(SelectedItem?.Path);
-
+            Play();
         });
 
         PauseCommand = new MyCommand(o => 
         {
             _music.Pause();
         });
+
         StopCommand = new MyCommand(o => {
             _music.Stop();
         });
 
         ForwardCommand = new MyCommand(o =>
         {
-            if (SelectedItem is null) return;
-            int index = MyItems.ToList().IndexOf(SelectedItem);
-            if(index < MyItems.Count - 1)
-            {
-                index++;
-                SelectedItem = MyItems[index];
-                _music.Play(SelectedItem.Path);
-            }
+            MoveTrack(true);
         });
 
         BackCommand = new MyCommand(o => 
         {
-            if (SelectedItem is null) return;
-            int index = MyItems.ToList().IndexOf(SelectedItem);
-            if (index > 0)
-            {
-                index--;
-                SelectedItem = MyItems[index];
-                _music.Play(SelectedItem.Path);
-            }
+            MoveTrack(false);
         });
-
-        _music.Progress_Received += Music_Progress_Received;
-        
 
         LoadCommand = new MyCommand(o => 
         {
@@ -112,11 +89,17 @@ public class MainWindowViewModel : BaseViewModel
             _storageService.SaveChanges();
             _music.Stop();
         });
+
+
+        _music.Progress_Received += Music_Progress_Received;
+        _music.Track_Ended += Music_Track_Ended;
     }
+
+    private void Music_Track_Ended(object? sender, EventArgs e) => MoveTrack(true);
 
     private void Music_Progress_Received(object? sender, string e)
     {
-        Status = e;
+        HudInfo = e;
     }
 
     private string? _status;
@@ -135,6 +118,12 @@ public class MainWindowViewModel : BaseViewModel
         set => SetProperty(ref _selectedItem, value, nameof(SelectedItem));
     }
 
+    private string? _hudInfo;
+    public string? HudInfo
+    {
+        get => _hudInfo;
+        set => SetProperty(ref _hudInfo, value, nameof(HudInfo));
+    }
 
     public ICommand PlayCommand { get; }
     public ICommand PauseCommand { get; }
@@ -143,5 +132,31 @@ public class MainWindowViewModel : BaseViewModel
     public ICommand BackCommand { get; }
     public ICommand LoadCommand { get; }
     public ICommand ClearCommand { get; }
+
+
+    private void MoveTrack(bool isForward)
+    {
+        if (SelectedItem is null) return;
+        int index = MyItems.ToList().IndexOf(SelectedItem);
+        if (isForward)
+        {
+            if (index < MyItems.Count - 1) index++;
+        }
+        else
+        {
+            if (index > 0) index--;
+        }
+
+        SelectedItem = MyItems[index];
+        Play();
+    }
+
+    private Task Play()
+    {
+        if(SelectedItem is null) return Task.CompletedTask;
+        Status = SelectedItem.Name;
+        _music.Play(SelectedItem.Path);
+        return Task.CompletedTask;
+    }
 
 }

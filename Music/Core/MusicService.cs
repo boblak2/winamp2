@@ -16,6 +16,7 @@ public class MusicService : IMusic
     private DispatcherTimer? _timer;
 
     public event EventHandler<string>? Progress_Received;
+    public event EventHandler? Track_Ended;
 
     public MusicService()
     {
@@ -25,7 +26,7 @@ public class MusicService : IMusic
 
     private void Player_MediaEnded(object? sender, EventArgs e)
     {
-        Console.WriteLine("");
+        Track_Ended?.Invoke(this, EventArgs.Empty);
     }
 
     public void Play(string? path)

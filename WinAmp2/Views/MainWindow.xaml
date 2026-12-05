@@ -4,26 +4,32 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WinAmp2"
+        xmlns:uc="clr-namespace:WinAmp2.Views"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
         <StackPanel Grid.Row="0" Orientation="Horizontal">
-            <Button Content="Load" Command="{Binding LoadCommand}"/>
-            <Button Content="Clear" Command="{Binding ClearCommand}"/>
+            <uc:Hud Width="100" Height="70"/>
+            <Label Grid.Row="1" Content="{Binding Status}"/>
+        </StackPanel>
+        
+        <StackPanel Grid.Row="1" Orientation="Horizontal">
+            <Button Content="Bc" Command="{Binding BackCommand}"/>
             <Button Content="Play" Command="{Binding PlayCommand}"/>
             <Button Content="Pause" Command="{Binding PauseCommand}"/>
             <Button Content="Stop" Command="{Binding StopCommand}"/>
-            <Button Content="Bc" Command="{Binding BackCommand}"/>
             <Button Content="Fw" Command="{Binding ForwardCommand}"/>
-            <Label Grid.Row="1" Content="{Binding Status}"/>
+            
         </StackPanel>
 
-        <ListView Grid.Row="1" ItemsSource="{Binding MyItems}" SelectedItem="{Binding SelectedItem}">
+        <ListView Grid.Row="2" ItemsSource="{Binding MyItems}" SelectedItem="{Binding SelectedItem}">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <StackPanel>
@@ -34,5 +40,11 @@
             </ListView.ItemTemplate>
         </ListView>
 
+        <StackPanel Grid.Row="3" Orientation="Horizontal">
+            <Button Content="Load" Command="{Binding LoadCommand}"/>
+            <Button Content="Clear" Command="{Binding ClearCommand}"/>
+        </StackPanel>
+
     </Grid>
 </Window>
+ 

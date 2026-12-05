@@ -11,4 +11,5 @@ public interface IMusic
     void Stop();
 
     public event EventHandler<string>? Progress_Received;
+    public event EventHandler? Track_Ended;
 }
