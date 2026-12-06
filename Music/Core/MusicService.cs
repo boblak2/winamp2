@@ -5,6 +5,8 @@ using System.Diagnostics;
 using System.Text;
 using System.Windows.Media;
 using System.Windows.Threading;
+using TagLib;
+//using Windows.Storage;
 
 namespace Music.Core;
 
@@ -80,4 +82,9 @@ public class MusicService : IMusic
         
     }
 
+    public TimeSpan GetDuration(string path)
+    {
+        using File file = TagLib.File.Create(path);
+        return file.Properties.Duration;
+    }
 }

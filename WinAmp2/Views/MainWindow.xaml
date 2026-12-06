@@ -32,13 +32,17 @@
             
         </StackPanel>
 
-        <ListView Grid.Row="3" ItemsSource="{Binding MyItems}" SelectedItem="{Binding SelectedItem}">
+        <ListView Grid.Row="3" ItemsSource="{Binding MyItems}" SelectedItem="{Binding SelectedItem}" HorizontalContentAlignment="Stretch">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <StackPanel>
-                        <!--Label Content="{Binding Name}"/-->
-                        <Label Content="{Binding Name}"/>
-                    </StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="auto" />
+                        </Grid.ColumnDefinitions>
+                        <Label Grid.Column="0" Content="{Binding Name}" />
+                        <Label Grid.Column="1" Content="{Binding Display}" />
+                    </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>
         </ListView>

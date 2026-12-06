@@ -10,6 +10,8 @@ public interface IMusic
     void Pause();
     void Stop();
 
+    TimeSpan GetDuration(string path);
+
     public event EventHandler<string>? Progress_Received;
     public event EventHandler? Track_Ended;
 }

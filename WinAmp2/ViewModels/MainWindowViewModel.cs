@@ -74,6 +74,7 @@ public class MainWindowViewModel : BaseViewModel
                     MediaItem item = new MediaItem();
                     item.Name = paths.LastOrDefault();
                     item.Path = el;
+                    item.Duration = _music.GetDuration(el);
                     MyItems.Add(item);
 
                     _storageService.MediaItems.Add(item);
