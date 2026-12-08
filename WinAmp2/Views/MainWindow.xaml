@@ -21,7 +21,15 @@
             <Label Grid.Row="1" Content="{Binding Status}" Background="Red" VerticalContentAlignment="Top" VerticalAlignment="Center"/>
         </StackPanel>
 
-        <Slider Grid.Row="1" Width="200" Maximum="100" HorizontalContentAlignment="Left" HorizontalAlignment="Left" Margin="0,10,0,10" />
+        <Slider Grid.Row="1" Width="200" Minimum="0" 
+                Value="{Binding Progress, Mode=TwoWay}"
+                Maximum="{Binding TrackLength}" 
+                uc:SliderDragBehavior.DragStartedCommand="{Binding DragStartedCommand}"
+                uc:SliderDragBehavior.DragCompletedCommand="{Binding DragCompletedCommand}"
+                HorizontalContentAlignment="Left"
+                HorizontalAlignment="Left" Margin="0,10,0,10"
+                IsMoveToPointEnabled="True">
+        </Slider>
 
         <StackPanel Grid.Row="2" Orientation="Horizontal">
             <Button Content="&#x23EE;" Command="{Binding BackCommand}" Style="{StaticResource BtnToolbar}"/>

@@ -1,4 +1,5 @@
 ﻿using Music.Api;
+using Music.Api.Api;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -17,7 +18,8 @@ public class MusicService : IMusic
     private bool _isPaused;
     private DispatcherTimer? _timer;
 
-    public event EventHandler<string>? Progress_Received;
+    //public event EventHandler<string>? Progress_Received;
+    public event EventHandler<ProgressInfo>? Progress_Received;
     public event EventHandler? Track_Ended;
 
     public MusicService()
@@ -62,13 +64,22 @@ public class MusicService : IMusic
         StopTimer();
     }
 
+    /// <summary>
+    /// Receive Progress from client
+    /// </summary>
+    /// <param name="seconds"></param>
+    public void SetProgress(int seconds)
+    {
+        _player.Position = TimeSpan.FromSeconds(seconds);
+    }
+
     private void TimerOnTick(object? sender, EventArgs e)
     {
-        string d = String.Format("{0} / {1}",
-            _player.Position.ToString(@"mm\:ss"),
-            _player.NaturalDuration.TimeSpan.ToString(@"mm\:ss"));
-
-        Progress_Received?.Invoke(this, d);
+        Progress_Received?.Invoke(this, new ProgressInfo()
+        {
+            Progress = _player.Position.TotalSeconds,
+            Length = _player.NaturalDuration.TimeSpan.TotalSeconds
+        });
     }
 
     private void StopTimer()

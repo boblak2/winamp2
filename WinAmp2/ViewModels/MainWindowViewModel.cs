@@ -1,5 +1,6 @@
 ﻿using Microsoft.Win32;
 using Music.Api;
+using Music.Api.Api;
 using Storage;
 using System;
 using System.Collections.Generic;
@@ -19,6 +20,7 @@ public class MainWindowViewModel : BaseViewModel
 {
     private IMusic _music;
     private StorageService _storageService;
+    private bool _isDrag = false;
 
     public MainWindowViewModel(IMusic music, StorageService str)
     {
@@ -45,6 +47,7 @@ public class MainWindowViewModel : BaseViewModel
 
         StopCommand = new MyCommand(o => {
             _music.Stop();
+            Progress = 0;
         });
 
         ForwardCommand = new MyCommand(o =>
@@ -91,6 +94,16 @@ public class MainWindowViewModel : BaseViewModel
             _music.Stop();
         });
 
+        DragStartedCommand = new MyCommand(o =>
+        {
+            _isDrag = true;
+        });
+        DragCompletedCommand = new MyCommand(o =>
+        {
+            _isDrag = false;
+            _music.SetProgress(Progress);
+        });
+
 
         _music.Progress_Received += Music_Progress_Received;
         _music.Track_Ended += Music_Track_Ended;
@@ -98,9 +111,16 @@ public class MainWindowViewModel : BaseViewModel
 
     private void Music_Track_Ended(object? sender, EventArgs e) => MoveTrack(true);
 
-    private void Music_Progress_Received(object? sender, string e)
+    private void Music_Progress_Received(object? sender, ProgressInfo p)
     {
-        HudInfo = e;
+        //HudInfo = e;
+        HudInfo = String.Format("{0} / {1}",
+            TimeSpan.FromSeconds(p.Progress).ToString(@"mm\:ss"),
+            TimeSpan.FromSeconds(p.Length).ToString(@"mm\:ss"));
+
+        //Update if slider is not being dragged
+        if(!_isDrag)
+            Progress = (int)p.Progress;
     }
 
     private string? _status;
@@ -126,6 +146,22 @@ public class MainWindowViewModel : BaseViewModel
         set => SetProperty(ref _hudInfo, value, nameof(HudInfo));
     }
 
+    private int _progress;
+    public int Progress
+    {
+        get => _progress;
+        set
+        {
+            SetProperty(ref _progress, value, nameof(Progress));
+        }
+    }
+    private double _trackLength;
+    public double TrackLength
+    {
+        get => _trackLength;
+        set => SetProperty(ref _trackLength, value, nameof(TrackLength));
+    }
+
     public ICommand PlayCommand { get; }
     public ICommand PauseCommand { get; }
     public ICommand StopCommand { get; }
@@ -133,6 +169,9 @@ public class MainWindowViewModel : BaseViewModel
     public ICommand BackCommand { get; }
     public ICommand LoadCommand { get; }
     public ICommand ClearCommand { get; }
+    //Slider
+    public ICommand DragStartedCommand { get; }
+    public ICommand DragCompletedCommand { get; }
 
 
     private void MoveTrack(bool isForward)
@@ -141,22 +180,32 @@ public class MainWindowViewModel : BaseViewModel
         int index = MyItems.ToList().IndexOf(SelectedItem);
         if (isForward)
         {
-            if (index < MyItems.Count - 1) index++;
+            if (index < MyItems.Count - 1) 
+            { 
+                index++;
+                SelectedItem = MyItems[index];
+                Play();
+            }
         }
         else
         {
-            if (index > 0) index--;
+            if (index > 0) 
+            {
+                index--;
+                SelectedItem = MyItems[index];
+                Play();
+            }
         }
-
-        SelectedItem = MyItems[index];
-        Play();
     }
 
     private Task Play()
     {
         if(SelectedItem is null) return Task.CompletedTask;
         Status = SelectedItem.Name;
+        Progress = 0;
         _music.Play(SelectedItem.Path);
+        TimeSpan ts = _music.GetDuration(SelectedItem.Path!);
+        TrackLength = ts.TotalSeconds;
         return Task.CompletedTask;
     }
 
