@@ -13,6 +13,7 @@ public interface IMusic
 
     TimeSpan GetDuration(string path);
     public void SetProgress(int seconds);
+    public void SetVolume(double volume);
 
     //public event EventHandler<string>? Progress_Received;
     public event EventHandler<ProgressInfo>? Progress_Received;

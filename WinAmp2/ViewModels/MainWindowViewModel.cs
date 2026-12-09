@@ -29,6 +29,8 @@ public class MainWindowViewModel : BaseViewModel
         _music = music;
         _storageService = str;
 
+        Volume = 1;
+
         _storageService.Database.EnsureCreated();
 
         MyItems = new ObservableCollection<MediaItem>();
@@ -160,6 +162,17 @@ public class MainWindowViewModel : BaseViewModel
     {
         get => _trackLength;
         set => SetProperty(ref _trackLength, value, nameof(TrackLength));
+    }
+
+    private double _volume;
+    public double Volume
+    {
+        get => _volume;
+        set
+        {
+            SetProperty(ref _volume, value, nameof(Volume));
+            _music.SetVolume(Volume);
+        }
     }
 
     public ICommand PlayCommand { get; }

@@ -73,6 +73,8 @@ public class MusicService : IMusic
         _player.Position = TimeSpan.FromSeconds(seconds);
     }
 
+    public void SetVolume(double volume) => _player.Volume = volume;
+
     private void TimerOnTick(object? sender, EventArgs e)
     {
         Progress_Received?.Invoke(this, new ProgressInfo()
