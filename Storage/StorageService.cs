@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Music.Api;
+using Music.Api.Api;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -17,6 +18,7 @@ public class StorageService : DbContext
     public object DbPath { get; private set; }
 
     public DbSet<MediaItem> MediaItems { get; private set; }
+    public DbSet<WAVolume> Volume { get; private set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
