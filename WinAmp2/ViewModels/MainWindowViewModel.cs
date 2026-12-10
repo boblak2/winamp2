@@ -29,13 +29,14 @@ public class MainWindowViewModel : BaseViewModel
         _music = music;
         _storageService = str;
 
-        Volume = 1;
 
         _storageService.Database.EnsureCreated();
 
         MyItems = new ObservableCollection<MediaItem>();
 
         _storageService.MediaItems.ToList().ForEach(m => MyItems.Add(m));
+        WAVolume? vol = _storageService.Volume.FirstOrDefault();
+        Volume = vol?.Volume ?? 1;
 
         PlayCommand = new MyCommand(o =>
         {
@@ -100,12 +101,24 @@ public class MainWindowViewModel : BaseViewModel
         {
             _isDrag = true;
         });
+
         DragCompletedCommand = new MyCommand(o =>
         {
             _isDrag = false;
             _music.SetProgress(Progress);
         });
 
+        DragVolumeCompletedCommand = new MyCommand(o => 
+        {
+            //We save after slider is set.
+            WAVolume? vol = _storageService.Volume.FirstOrDefault();
+            if (vol is null)
+                _storageService.Volume.Add(new WAVolume() { Volume = Volume });
+            else
+                vol.Volume = Volume;
+            
+            _storageService.SaveChanges();
+        });
 
 
 
@@ -113,13 +126,7 @@ public class MainWindowViewModel : BaseViewModel
         _music.Track_Ended += Music_Track_Ended;
 
 
-        //Task.Run(async () =>
-        //{
-        //    await foreach (var err in _music.PostError())
-        //    {
-        //        MessageBox.Show(err.Message);
-        //    }
-        //});
+        //Subscribe for errors
         Task.Run(() => SubscribeErrors());
     }
 
@@ -202,6 +209,7 @@ public class MainWindowViewModel : BaseViewModel
     //Slider
     public ICommand DragStartedCommand { get; }
     public ICommand DragCompletedCommand { get; }
+    public ICommand DragVolumeCompletedCommand { get; }
 
 
     private void MoveTrack(bool isForward)

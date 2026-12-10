@@ -33,6 +33,7 @@
 
             <Slider Width="100" Minimum="0" Maximum="1"
                 Value="{Binding Volume}"
+                uc:SliderDragBehavior.DragCompletedCommand="{Binding DragVolumeCompletedCommand}"
                 HorizontalContentAlignment="Left"
                 HorizontalAlignment="Left" Margin="20,10,0,10"
                 IsMoveToPointEnabled="True"/>
