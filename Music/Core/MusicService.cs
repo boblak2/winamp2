@@ -119,7 +119,7 @@ public class MusicService : IMusic
     /// <param name="volume">volume [0-1]</param>
     public void SetVolume(double volume) => _player.Volume = volume;
 
-
+    public IMusic.PlayerState? GetPlayerState() => State;
 
 
     private void TimerOnTick(object? sender, EventArgs e)
@@ -172,5 +172,4 @@ public class MusicService : IMusic
         }
     }
 
-    public IMusic.PlayerState? GetPlayerState() => State;
 }
