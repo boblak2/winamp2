@@ -107,15 +107,26 @@ public class MainWindowViewModel : BaseViewModel
         });
 
 
+
+
         _music.Progress_Received += Music_Progress_Received;
         _music.Track_Ended += Music_Track_Ended;
+
+
+        //Task.Run(async () =>
+        //{
+        //    await foreach (var err in _music.PostError())
+        //    {
+        //        MessageBox.Show(err.Message);
+        //    }
+        //});
+        Task.Run(() => SubscribeErrors());
     }
 
     private void Music_Track_Ended(object? sender, EventArgs e) => MoveTrack(true);
 
     private void Music_Progress_Received(object? sender, ProgressInfo p)
     {
-        //HudInfo = e;
         HudInfo = String.Format("{0} / {1}",
             TimeSpan.FromSeconds(p.Progress).ToString(@"mm\:ss"),
             TimeSpan.FromSeconds(p.Length).ToString(@"mm\:ss"));
@@ -124,6 +135,15 @@ public class MainWindowViewModel : BaseViewModel
         if(!_isDrag)
             Progress = (int)p.Progress;
     }
+
+    private async Task SubscribeErrors()
+    {
+        await foreach (var err in _music.PostError())
+        {
+            MessageBox.Show(err.Message);
+        }
+    }
+
 
     private string? _status;
     public string? Status
@@ -152,13 +172,10 @@ public class MainWindowViewModel : BaseViewModel
     public int Progress
     {
         get => _progress;
-        set
-        {
-            SetProperty(ref _progress, value, nameof(Progress));
-        }
+        set => SetProperty(ref _progress, value, nameof(Progress));
     }
-    private double _trackLength;
-    public double TrackLength
+    private double? _trackLength;
+    public double? TrackLength
     {
         get => _trackLength;
         set => SetProperty(ref _trackLength, value, nameof(TrackLength));
@@ -213,12 +230,21 @@ public class MainWindowViewModel : BaseViewModel
 
     private Task Play()
     {
-        if(SelectedItem is null) return Task.CompletedTask;
-        Status = SelectedItem.Name;
-        Progress = 0;
-        _music.Play(SelectedItem.Path);
-        TimeSpan ts = _music.GetDuration(SelectedItem.Path!);
-        TrackLength = ts.TotalSeconds;
+        if (SelectedItem is null) return Task.CompletedTask;
+
+        if (_music.State == IMusic.PlayerState.Paused)
+        {
+            _music.Play(_selectedItem?.Path); //Resume playing
+        }
+        else
+        {
+            Status = SelectedItem.Name;
+            Progress = 0;
+            _music.Play(SelectedItem.Path);
+            TimeSpan? ts = _music.GetDuration(SelectedItem.Path!);
+            TrackLength = ts?.TotalSeconds ?? 0;
+        }
+        
         return Task.CompletedTask;
     }
 
