@@ -13,7 +13,8 @@
             <Label Name="MainInfo" Content="{Binding HudInfo}" Background="HotPink" VerticalAlignment="Center" VerticalContentAlignment="Stretch" />
         </Border>
         -->
-        <Label Name="MainInfo" Content="{Binding HudInfo}" Foreground="Green"
-                VerticalAlignment="Center" VerticalContentAlignment="Stretch" FontSize="20" />
+        <Label Name="MainInfo" Content="{Binding HudInfo}" Foreground="White"
+                VerticalAlignment="Center" VerticalContentAlignment="Stretch"
+               HorizontalContentAlignment="Center" FontSize="25" />
     </Grid>
 </UserControl>

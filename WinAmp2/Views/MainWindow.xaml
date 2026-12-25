@@ -6,65 +6,143 @@
         xmlns:local="clr-namespace:WinAmp2"
         xmlns:uc="clr-namespace:WinAmp2.Views"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Background="#252525"
+        Title="MainWindow" Height="650" Width="800">
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="auto"/>
         </Grid.RowDefinitions>
 
-        <StackPanel Grid.Row="0" Orientation="Horizontal">
-            <uc:Hud Width="150" Height="70"/>
-            <Label Grid.Row="1" Content="{Binding Status}" Background="Red" VerticalContentAlignment="Top" VerticalAlignment="Center"/>
-        </StackPanel>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-        <StackPanel  Grid.Row="1" Orientation="Horizontal">
+            <uc:Hud Grid.Column="0" Width="200" Height="100"/>
+            <TextBlock Grid.Column="1" Text="{Binding Status}"
+                   TextWrapping="WrapWithOverflow"
+                   VerticalAlignment="Center"
+                   HorizontalAlignment="Left"
+                       Margin="10,0,0,0"
+                   FontSize="15"
+                   Foreground="White"/>
+        </Grid>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,10">
+            <Button Content="&#x23EE;" Command="{Binding BackCommand}" Style="{StaticResource BtnToolbar}"/>
+            <Button Content="&#x25B6;" Command="{Binding PlayCommand}" Style="{StaticResource BtnToolbarMain}"/>
+            <Button Content="&#x23F8;" Command="{Binding PauseCommand}" Style="{StaticResource BtnToolbar}"/>
+            <Button Content="&#x23F9;" Command="{Binding StopCommand}" Style="{StaticResource BtnToolbar}"/>
+            <Button Content="&#x23ED;" Command="{Binding ForwardCommand}" Style="{StaticResource BtnToolbar}"/>
+
             <Slider Width="200" Minimum="0" 
                 Value="{Binding Progress, Mode=TwoWay}"
                 Maximum="{Binding TrackLength}" 
                 uc:SliderDragBehavior.DragStartedCommand="{Binding DragStartedCommand}"
                 uc:SliderDragBehavior.DragCompletedCommand="{Binding DragCompletedCommand}"
+                Style="{StaticResource CustomSliderStyle}"
                 HorizontalContentAlignment="Left"
-                HorizontalAlignment="Left" Margin="0,10,0,10"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Margin="20,0,0,0"
                 IsMoveToPointEnabled="True"/>
 
+            <!-- Basic Speaker Icon -->
+            <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" 
+                Text="&#xE767;" 
+                FontSize="20" 
+                Foreground="White" 
+                VerticalAlignment="Center"
+                Margin="20,0,0,0"/>
             <Slider Width="100" Minimum="0" Maximum="1"
                 Value="{Binding Volume}"
                 uc:SliderDragBehavior.DragCompletedCommand="{Binding DragVolumeCompletedCommand}"
+                Style="{StaticResource CustomSliderStyle}"
                 HorizontalContentAlignment="Left"
-                HorizontalAlignment="Left" Margin="20,10,0,10"
-                IsMoveToPointEnabled="True"/>
-        </StackPanel>
-        
-
-        <StackPanel Grid.Row="2" Orientation="Horizontal">
-            <Button Content="&#x23EE;" Command="{Binding BackCommand}" Style="{StaticResource BtnToolbar}"/>
-            <Button Content="&#x25B6;" Command="{Binding PlayCommand}" Style="{StaticResource BtnToolbar}"/>
-            <Button Content="&#x23F8;" Command="{Binding PauseCommand}" Style="{StaticResource BtnToolbar}"/>
-            <Button Content="&#x23F9;" Command="{Binding StopCommand}" Style="{StaticResource BtnToolbar}"/>
-            <Button Content="&#x23ED;" Command="{Binding ForwardCommand}" Style="{StaticResource BtnToolbar}"/>
-            
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                IsMoveToPointEnabled="True"
+                Margin="5,0,0,0"/>
         </StackPanel>
 
-        <ListView Grid.Row="3" ItemsSource="{Binding MyItems}" SelectedItem="{Binding SelectedItem}" HorizontalContentAlignment="Stretch">
+        <ListView Grid.Row="2"
+                  ItemsSource="{Binding MyItems}"
+                  SelectedItem="{Binding SelectedItem}" 
+                  HorizontalContentAlignment="Stretch"
+                  Background="Transparent"
+                  BorderThickness="0"
+                  SelectionMode="Extended">
+
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="Background" Value="Transparent" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="ListViewItem">
+                                <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="true">
+                                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <!-- Selected & Focused -->
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="Bd" Property="Background" Value="#1585B5" />
+                                    </Trigger>
+                                    <!-- Selected & Unfocused -->
+                                    <!--
+                                    <MultiTrigger>
+                                        <MultiTrigger.Conditions>
+                                            <Condition Property="IsSelected" Value="True" />
+                                            <Condition Property="Selector.IsSelectionActive" Value="False" />
+                                        </MultiTrigger.Conditions>
+                                        <Setter TargetName="Bd" Property="Background" Value="Green" />
+                                    </MultiTrigger>
+                                    -->
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </ListView.ItemContainerStyle>
+
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Grid>
+                    <Grid Height="35">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="auto" />
                         </Grid.ColumnDefinitions>
-                        <Label Grid.Column="0" Content="{Binding Name}" />
-                        <Label Grid.Column="1" Content="{Binding Display}" />
+                        <Label Grid.Column="0" Content="{Binding Name}" Foreground="White"/>
+                        <Label Grid.Column="1" Content="{Binding Display}" Foreground="White" />
                     </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>
+
+            <!--
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Height="35">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="auto" />
+                        </Grid.ColumnDefinitions>
+                        <Label Grid.Column="0" Content="{Binding Name}" Foreground="White"/>
+                        <Label Grid.Column="1" Content="{Binding Display}" Foreground="White" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+            -->
         </ListView>
 
-        <StackPanel Grid.Row="4" Orientation="Horizontal">
+        <StackPanel Grid.Row="3" Orientation="Horizontal">
             <Button Content="Load" Command="{Binding LoadCommand}"/>
             <Button Content="Clear" Command="{Binding ClearCommand}"/>
         </StackPanel>
