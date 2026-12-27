@@ -11,6 +11,7 @@ using System.Text;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Threading;
+using TagLib.Ape;
 using WinAmp2.Commands;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
@@ -86,6 +87,9 @@ public class MainWindowViewModel : BaseViewModel
                     _storageService.MediaItems.Add(item);
                     _storageService.SaveChanges();
                 }
+
+                //Add index
+                MyItems.ToList().ForEach(i => i.Index = $"{MyItems.IndexOf(i) + 1}.");
             }
         });
 
@@ -214,8 +218,12 @@ public class MainWindowViewModel : BaseViewModel
 
     private void MoveTrack(bool isForward)
     {
-        if (SelectedItem is null) return;
-        int index = MyItems.ToList().IndexOf(SelectedItem);
+        //if (SelectedItem is null) return;
+        //int index = MyItems.ToList().IndexOf(SelectedItem);
+        //int index = MyItems.ToList().IndexOf(SelectedItem);
+        MediaItem? current = MyItems.Where(i => i.IsPlaying == true).FirstOrDefault();
+        if (current is null) return;
+        int index = MyItems.ToList().IndexOf(current);
         if (isForward)
         {
             if (index < MyItems.Count - 1) 
@@ -242,10 +250,16 @@ public class MainWindowViewModel : BaseViewModel
 
         if (_music.State == IMusic.PlayerState.Paused)
         {
-            _music.Play(_selectedItem?.Path); //Resume playing
+            MediaItem? item = MyItems.Where(i => i.IsPlaying == true).FirstOrDefault();
+            if (item is null) return Task.CompletedTask;
+            _music.Play(item.Path); //Resume playing
+            //_music.Play(_selectedItem?.Path); //Resume playing
         }
         else
         {
+            MyItems.ToList().ForEach(i => i.IsPlaying = false);
+            SelectedItem.IsPlaying = true;
+            _storageService.SaveChanges();
             Status = SelectedItem.Name;
             Progress = 0;
             _music.Play(SelectedItem.Path);

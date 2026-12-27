@@ -71,7 +71,7 @@
 
         <ListView Grid.Row="2"
                   ItemsSource="{Binding MyItems}"
-                  SelectedItem="{Binding SelectedItem}" 
+                  SelectedItem="{Binding SelectedItem}"
                   HorizontalContentAlignment="Stretch"
                   Background="Transparent"
                   BorderThickness="0"
@@ -85,11 +85,12 @@
                         <Setter.Value>
                             <ControlTemplate TargetType="ListViewItem">
                                 <Border x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                Padding="{TemplateBinding Padding}"
-                                SnapsToDevicePixels="true">
-                                    <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    Background="{TemplateBinding Background}"
+                                    Padding="{TemplateBinding Padding}"
+                                    SnapsToDevicePixels="true">
+                                    <ContentPresenter 
+                                        HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                        VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
                                 </Border>
                                 <ControlTemplate.Triggers>
                                     <!-- Selected & Focused -->
@@ -110,6 +111,14 @@
                             </ControlTemplate>
                         </Setter.Value>
                     </Setter>
+
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsPlaying}" Value="True">
+                            <Setter Property="Background" Value="#2A3B4C" />
+                            <Setter Property="Foreground" Value="#4CC2FF" />
+                            <Setter Property="FontWeight" Value="Bold" />
+                        </DataTrigger>
+                    </Style.Triggers>
                 </Style>
             </ListView.ItemContainerStyle>
 
@@ -117,11 +126,13 @@
                 <DataTemplate>
                     <Grid Height="35">
                         <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="auto" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="auto" />
                         </Grid.ColumnDefinitions>
-                        <Label Grid.Column="0" Content="{Binding Name}" Foreground="White"/>
-                        <Label Grid.Column="1" Content="{Binding Display}" Foreground="White" />
+                        <Label Grid.Column="0" Content="{Binding Index}" Foreground="White"/>
+                        <Label Grid.Column="1" Content="{Binding Name}" Foreground="White"/>
+                        <Label Grid.Column="2" Content="{Binding Display}" Foreground="White" />
                     </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>
