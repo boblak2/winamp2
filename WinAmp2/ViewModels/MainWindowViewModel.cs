@@ -91,6 +91,7 @@ public class MainWindowViewModel : BaseViewModel
                 //Add index
                 MyItems.ToList().ForEach(i => i.Index = $"{MyItems.IndexOf(i) + 1}.");
             }
+            //dev test
         });
 
         ClearCommand = new MyCommand(o => 
