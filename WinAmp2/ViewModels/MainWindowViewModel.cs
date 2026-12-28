@@ -91,7 +91,6 @@ public class MainWindowViewModel : BaseViewModel
                 //Add index
                 MyItems.ToList().ForEach(i => i.Index = $"{MyItems.IndexOf(i) + 1}.");
             }
-            //dev test3
         });
 
         ClearCommand = new MyCommand(o => 
@@ -219,9 +218,6 @@ public class MainWindowViewModel : BaseViewModel
 
     private void MoveTrack(bool isForward)
     {
-        //if (SelectedItem is null) return;
-        //int index = MyItems.ToList().IndexOf(SelectedItem);
-        //int index = MyItems.ToList().IndexOf(SelectedItem);
         MediaItem? current = MyItems.Where(i => i.IsPlaying == true).FirstOrDefault();
         if (current is null) return;
         int index = MyItems.ToList().IndexOf(current);
@@ -247,7 +243,6 @@ public class MainWindowViewModel : BaseViewModel
 
     private Task Play()
     {
-        //if (SelectedItem is null) return Task.CompletedTask;
         if (SelectedItem is null)
         {
             SelectedItem = MyItems.Where(i => i.IsPlaying == true).FirstOrDefault();
@@ -259,7 +254,6 @@ public class MainWindowViewModel : BaseViewModel
             MediaItem? item = MyItems.Where(i => i.IsPlaying == true).FirstOrDefault();
             if (item is null) return Task.CompletedTask;
             _music.Play(item?.Path); //Resume playing
-            //_music.Play(_selectedItem?.Path); //Resume playing
         }
         else
         {
