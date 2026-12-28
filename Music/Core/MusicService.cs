@@ -149,9 +149,17 @@ public class MusicService : IMusic
     /// <returns>Duration as TimeSpan or null if duration can not be determin</returns>
     public TimeSpan? GetDuration(string path)
     {
-        if (!System.IO.File.Exists(path)) return null;
-        using File file = TagLib.File.Create(path);
-        return file.Properties.Duration;
+        try
+        {
+            if (!System.IO.File.Exists(path)) return null;
+            using File file = TagLib.File.Create(path);
+            return file.Properties.Duration;
+        }
+        catch (Exception e)
+        {
+            PostMsg(e.ToString());
+            return null;
+        }
     }
 
 

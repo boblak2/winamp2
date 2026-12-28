@@ -46,7 +46,7 @@ public class MainWindowViewModel : BaseViewModel
 
         PauseCommand = new MyCommand(o => 
         {
-            _music.Pause();
+            if (MyItems.Any(i => i.IsPlaying == true)) _music.Pause();
         });
 
         StopCommand = new MyCommand(o => {
@@ -247,13 +247,18 @@ public class MainWindowViewModel : BaseViewModel
 
     private Task Play()
     {
-        if (SelectedItem is null) return Task.CompletedTask;
+        //if (SelectedItem is null) return Task.CompletedTask;
+        if (SelectedItem is null)
+        {
+            SelectedItem = MyItems.Where(i => i.IsPlaying == true).FirstOrDefault();
+            if (SelectedItem is null) return Task.CompletedTask;
+        }
 
         if (_music.State == IMusic.PlayerState.Paused)
         {
             MediaItem? item = MyItems.Where(i => i.IsPlaying == true).FirstOrDefault();
             if (item is null) return Task.CompletedTask;
-            _music.Play(item.Path); //Resume playing
+            _music.Play(item?.Path); //Resume playing
             //_music.Play(_selectedItem?.Path); //Resume playing
         }
         else

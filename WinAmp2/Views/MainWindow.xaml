@@ -33,11 +33,11 @@
         </Grid>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,10">
-            <Button Content="&#x23EE;" Command="{Binding BackCommand}" Style="{StaticResource BtnToolbar}"/>
-            <Button Content="&#x25B6;" Command="{Binding PlayCommand}" Style="{StaticResource BtnToolbarMain}"/>
-            <Button Content="&#x23F8;" Command="{Binding PauseCommand}" Style="{StaticResource BtnToolbar}"/>
-            <Button Content="&#x23F9;" Command="{Binding StopCommand}" Style="{StaticResource BtnToolbar}"/>
-            <Button Content="&#x23ED;" Command="{Binding ForwardCommand}" Style="{StaticResource BtnToolbar}"/>
+            <Button Content="&#xE892;" Command="{Binding BackCommand}" Style="{StaticResource BtnToolbar}"/>
+            <Button Content="&#xE768;" Command="{Binding PlayCommand}" Style="{StaticResource BtnToolbarMain}"/>
+            <Button Content="&#xE769;" Command="{Binding PauseCommand}" Style="{StaticResource BtnToolbar}"/>
+            <Button Content="&#xE71A;" Command="{Binding StopCommand}" Style="{StaticResource BtnToolbar}"/>
+            <Button Content="&#xE893;" Command="{Binding ForwardCommand}" Style="{StaticResource BtnToolbar}"/>
 
             <Slider Width="200" Minimum="0" 
                 Value="{Binding Progress, Mode=TwoWay}"
