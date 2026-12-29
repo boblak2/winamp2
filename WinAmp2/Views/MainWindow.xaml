@@ -34,8 +34,8 @@
 
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,10,0,10">
             <Button Content="&#xE892;" Command="{Binding BackCommand}" Style="{StaticResource BtnToolbar}"/>
-            <Button Content="&#xE768;" Command="{Binding PlayCommand}" Style="{StaticResource BtnToolbarMain}"/>
-            <Button Content="&#xE769;" Command="{Binding PauseCommand}" Style="{StaticResource BtnToolbar}"/>
+            <Button Content="&#xE768;" Command="{Binding PlayCommand}" Style="{StaticResource BtnToolbarPlay}"/>
+            <Button Content="&#xE769;" Command="{Binding PauseCommand}" Style="{StaticResource BtnToolbarPause}"/>
             <Button Content="&#xE71A;" Command="{Binding StopCommand}" Style="{StaticResource BtnToolbar}"/>
             <Button Content="&#xE893;" Command="{Binding ForwardCommand}" Style="{StaticResource BtnToolbar}"/>
 

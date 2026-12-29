@@ -99,6 +99,9 @@ public class MainWindowViewModel : BaseViewModel
             _storageService.MediaItems.ToList().ForEach(it => _storageService.Remove(it));
             _storageService.SaveChanges();
             _music.Stop();
+            Status = string.Empty;
+            HudInfo = string.Empty;
+            Progress = 0;
         });
 
         DragStartedCommand = new MyCommand(o =>

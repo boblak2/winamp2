@@ -14,7 +14,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border CornerRadius="20" BorderThickness="1" BorderBrush="#939393">
+                        <Border CornerRadius="20" BorderThickness="1.5" BorderBrush="#939393">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
@@ -22,14 +22,29 @@
             </Setter>
         </Style>
 
-        <Style x:Key="BtnToolbarMain" TargetType="Button" BasedOn="{StaticResource BtnToolbar}">
+        <Style x:Key="BtnToolbarPlay" TargetType="Button" BasedOn="{StaticResource BtnToolbar}">
             <Setter Property="Width" Value="55"/>
             <Setter Property="Height" Value="55"/>
             <Setter Property="FontSize" Value="30"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
-                        <Border CornerRadius="27" BorderThickness="2" BorderBrush="#939393">
+                        <Border CornerRadius="27" BorderThickness="1.5" BorderBrush="#939393">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BtnToolbarPause" TargetType="Button" BasedOn="{StaticResource BtnToolbar}">
+            <Setter Property="Width" Value="48"/>
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border CornerRadius="24" BorderThickness="1.5" BorderBrush="#939393">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>

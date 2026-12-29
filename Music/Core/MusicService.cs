@@ -60,7 +60,7 @@ public class MusicService : IMusic
 
     public void Play(string? path)
     {
-        if (_isPaused && _player.Source.Equals(path))
+        if (_isPaused && _player.Source is not null && _player.Source.Equals(path))
         {
             _player.Play();
             State = IMusic.PlayerState.Playing;
@@ -75,6 +75,7 @@ public class MusicService : IMusic
                 Stop();
                 return;
             }
+            _player.Close();
             _player.Open(new Uri(path));
             _player.Play();
             State = IMusic.PlayerState.Playing;
@@ -85,6 +86,7 @@ public class MusicService : IMusic
 
     public void Pause()
     {
+        if (!_player.CanPause) return;
         if (!_isPaused) 
         {
             _player.Pause();
