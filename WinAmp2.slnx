@@ -2,9 +2,11 @@
   <Folder Name="/Services/" />
   <Folder Name="/Services/Music/">
     <Project Path="Music.Api/Music.Api.csproj" Id="13fdfcc0-9ff2-47d1-9ba3-396018265d52" />
+    <Project Path="Music.Tests/Music.Tests.csproj" Id="7c6a0232-7570-414e-9bf6-9042880bc0cd" />
     <Project Path="Music/Music.Core.csproj" Id="220340d5-4ff4-4f74-8090-9ef187e7b404" />
   </Folder>
   <Folder Name="/Services/Storage/">
+    <Project Path="Storage.Tests/Storage.Tests.csproj" Id="22fb5d2c-7808-4e98-83e1-672af4bc9679" />
     <Project Path="Storage/Storage.csproj" Id="480c8baa-58e8-40fb-bbe0-75018a669dfe" />
   </Folder>
   <Project Path="WinAmp2/WinAmp2.csproj" />
