@@ -39,10 +39,7 @@ public class MainWindowViewModel : BaseViewModel
         WAVolume? vol = _storageService.Volume.FirstOrDefault();
         Volume = vol?.Volume ?? 1;
 
-        PlayCommand = new MyCommand(o =>
-        {
-            Play();
-        });
+        PlayCommand = new MyCommand(o => Play());
 
         PauseCommand = new MyCommand(o => 
         {
@@ -54,15 +51,9 @@ public class MainWindowViewModel : BaseViewModel
             Progress = 0;
         });
 
-        ForwardCommand = new MyCommand(o =>
-        {
-            MoveTrack(true);
-        });
+        ForwardCommand = new MyCommand(o => MoveTrack(true));
 
-        BackCommand = new MyCommand(o => 
-        {
-            MoveTrack(false);
-        });
+        BackCommand = new MyCommand(o => MoveTrack(false));
 
         LoadCommand = new MyCommand(o => 
         {
@@ -104,16 +95,9 @@ public class MainWindowViewModel : BaseViewModel
             Progress = 0;
         });
 
-        DragStartedCommand = new MyCommand(o =>
-        {
-            _isDrag = true;
-        });
+        DragStartedCommand = new MyCommand(o => _isDrag = true);
 
-        DragCompletedCommand = new MyCommand(o =>
-        {
-            _isDrag = false;
-            _music.SetProgress(Progress);
-        });
+        DragCompletedCommand = new MyCommand(o => { _isDrag = false; _music.SetProgress(Progress); });
 
         DragVolumeCompletedCommand = new MyCommand(o => 
         {
@@ -158,21 +142,22 @@ public class MainWindowViewModel : BaseViewModel
         }
     }
 
-
-    private string? _status;
-    public string? Status
-    {
-        get => _status;
-        set => SetProperty(ref _status, value, nameof(Status));
-    }
-
     public ObservableCollection<MediaItem> MyItems { get; }
+
+    
 
     private MediaItem? _selectedItem;
     public MediaItem? SelectedItem
     {
         get => _selectedItem;
         set => SetProperty(ref _selectedItem, value, nameof(SelectedItem));
+    }
+
+    private string? _status;
+    public string? Status
+    {
+        get => _status;
+        set => SetProperty(ref _status, value, nameof(Status));
     }
 
     private string? _hudInfo;
